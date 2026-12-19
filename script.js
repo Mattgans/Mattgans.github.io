@@ -8,15 +8,15 @@ const projectGrid=document.querySelector(".project-grid")
 if(projectGrid){projectGrid.insertAdjacentHTML("beforeend",`
   <article class="project-card project-tertiary project-credit">
     <div class="project-visual credit-visual" aria-hidden="true"></div>
-    <div class="project-copy"><div class="project-topline"><span>03 / Predictive modeling</span><span>ML SYSTEM</span></div><h3>Credit Utilization<br>Forecasting</h3><p>A three-month forecasting model for credit-card utilization, with an automated pipeline for preprocessing, training, and evaluation.</p><div class="tags"><span>Python</span><span>Random Forest</span><span>XGBoost</span><span>Pandas</span><span>R</span></div><p class="award">90% accuracy <span>&middot;</span> 3-month forecast</p></div>
+    <div class="project-copy"><div class="project-topline"><span>06 / Predictive modeling</span><span>ML SYSTEM</span></div><h3>Credit Utilization<br>Forecasting</h3><p>A three-month forecasting model for credit-card utilization, with an automated pipeline for preprocessing, training, and evaluation.</p><div class="tags"><span>Python</span><span>Random Forest</span><span>XGBoost</span><span>Pandas</span><span>R</span></div><p class="award">90% accuracy <span>&middot;</span> 3-month forecast</p></div>
   </article>
   <article class="project-card project-tertiary project-stock">
     <div class="project-visual stock-visual" aria-hidden="true"></div>
-    <div class="project-copy"><div class="project-topline"><span>04 / AI + markets</span><span>2025</span></div><h3>The Daily Prophet<br>AI Trading Bot</h3><p>An autonomous paper-trading workflow that turns news sentiment into market signals and surfaces its activity in a live dashboard.</p><div class="tags"><span>Python</span><span>Gemini</span><span>Alpaca API</span><span>NewsAPI</span></div><p class="award">100+ articles / session <span>&middot;</span> paper trading</p></div>
+    <div class="project-copy"><div class="project-topline"><span>07 / AI + markets</span><span>2025</span></div><h3>The Daily Prophet<br>AI Trading Bot</h3><p>An autonomous paper-trading workflow that turns news sentiment into market signals and surfaces its activity in a live dashboard.</p><div class="tags"><span>Python</span><span>Gemini</span><span>Alpaca API</span><span>NewsAPI</span></div><p class="award">100+ articles / session <span>&middot;</span> paper trading</p></div>
   </article>
   <article class="project-card project-tertiary project-vr">
     <div class="project-visual vr-visual" aria-hidden="true"></div>
-    <div class="project-copy"><div class="project-topline"><span>05 / Multiplayer XR</span><span>2026</span></div><h3>Hidden Foe</h3><p>A two-player VR stealth game where rival assassins hunt each other without alerting NPCs or revealing their identity.</p><div class="tags"><span>Unity</span><span>C#</span><span>VR</span><span>Multiplayer</span></div><a class="project-link" href="https://jwlxe.itch.io/hidden-foe" target="_blank" rel="noopener">Play on itch.io <span>&nearr;</span></a></div>
+    <div class="project-copy"><div class="project-topline"><span>08 / Multiplayer XR</span><span>2026</span></div><h3>Hidden Foe</h3><p>A two-player VR stealth game where rival assassins hunt each other without alerting NPCs or revealing their identity.</p><div class="tags"><span>Unity</span><span>C#</span><span>VR</span><span>Multiplayer</span></div><a class="project-link" href="https://jwlxe.itch.io/hidden-foe" target="_blank" rel="noopener">Play on itch.io <span>&nearr;</span></a></div>
   </article>
 `) }
 

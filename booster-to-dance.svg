@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#51ebdb" opacity=".18"/></pattern>
+ <radialGradient id="light"><stop stop-color="#51ebdb" stop-opacity=".35"/><stop offset="1" stop-color="#51ebdb" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#grid)" d="M0 0h400v200H0z"/><ellipse cx="240" cy="100" rx="160" ry="100" fill="url(#light)"/>
+<g fill="none" stroke="#51ebdb" stroke-width="2" stroke-linejoin="round">
+<path d="M30 150Q150 0 370 76M60 175Q220 90 380 150" stroke-dasharray="4 5"/>
+<g transform="translate(130 96) rotate(-35)" opacity="0.22">
+<rect x="-13" y="-74" width="26" height="22" rx="6" fill="#102537"/><path d="M-8 -64H8M-22 -40H22L14 0H-14Z" fill="#102537"/>
+<path d="M-22 -40L-56 -23L-84 -44M22 -40L53 -62L62 -92M-12 0L-42 38L-30 78H-48M12 0L48 23L83 9V-7" stroke-width="8"/>
+<circle cx="-22" cy="-40" r="6" fill="#fff"/><circle cx="22" cy="-40" r="6" fill="#fff"/><circle cx="-56" cy="-23" r="6" fill="#fff"/><circle cx="53" cy="-62" r="6" fill="#fff"/><circle cx="-42" cy="38" r="6" fill="#fff"/><circle cx="48" cy="23" r="6" fill="#fff"/></g><g transform="translate(188 96) rotate(-18)" opacity="0.61">
+<rect x="-13" y="-74" width="26" height="22" rx="6" fill="#102537"/><path d="M-8 -64H8M-22 -40H22L14 0H-14Z" fill="#102537"/>
+<path d="M-22 -40L-56 -23L-84 -44M22 -40L53 -62L62 -92M-12 0L-42 38L-30 78H-48M12 0L48 23L83 9V-7" stroke-width="8"/>
+<circle cx="-22" cy="-40" r="6" fill="#fff"/><circle cx="22" cy="-40" r="6" fill="#fff"/><circle cx="-56" cy="-23" r="6" fill="#fff"/><circle cx="53" cy="-62" r="6" fill="#fff"/><circle cx="-42" cy="38" r="6" fill="#fff"/><circle cx="48" cy="23" r="6" fill="#fff"/></g><g transform="translate(246 96) rotate(-1)" opacity="1">
+<rect x="-13" y="-74" width="26" height="22" rx="6" fill="#102537"/><path d="M-8 -64H8M-22 -40H22L14 0H-14Z" fill="#102537"/>
+<path d="M-22 -40L-56 -23L-84 -44M22 -40L53 -62L62 -92M-12 0L-42 38L-30 78H-48M12 0L48 23L83 9V-7" stroke-width="8"/>
+<circle cx="-22" cy="-40" r="6" fill="#fff"/><circle cx="22" cy="-40" r="6" fill="#fff"/><circle cx="-56" cy="-23" r="6" fill="#fff"/><circle cx="53" cy="-62" r="6" fill="#fff"/><circle cx="-42" cy="38" r="6" fill="#fff"/><circle cx="48" cy="23" r="6" fill="#fff"/></g>
+</g></svg>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booster to Dance — Matthew Shang</title>
+  <meta name="description" content="The team trained a separate policy for each dance and linked ten of them into one routine on a physical Booster K1.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="study" style="--accent:#51ebdb">
+  <a class="project-link" href="./#projects">← Matthew Shang / Projects</a>
+  <header>
+    <div class="project-topline">Robotics / Reinforcement Learning · Fall 2026</div>
+    <h1>Booster to Dance</h1>
+    <p>Teaching Humanoid Robots to Dance Through Reinforcement Learning</p>
+    <ul><li>16 dances</li><li>42/42 simulation successes</li><li>Physical robot deployment</li></ul>
+  </header>
+  <h2>Overview &amp; problem</h2>
+  <p>Human choreography can demand more speed and range of motion than a humanoid’s actuators can deliver. The team needed to screen movements before training and keep the Booster K1 balanced when switching between independently learned dances.</p>
+  <div class="project-copy"><div class="tags"><span>Isaac Sim</span><span>Isaac Lab</span><span>Motion imitation</span><span>RL</span></div></div>
+  <h2>System architecture</h2>
+  <details open>
+    <summary>01 / Screen human motion</summary>
+    <p>A Python pipeline checked 411 motion capture clips against joint limits, motor velocity, trunk orientation and displacement. Of those, 275 passed.</p>
+  </details>
+  <details>
+    <summary>02 / Train individual policies</summary>
+    <p>Each dance had its own reinforcement learning policy trained through motion imitation in NVIDIA Isaac Sim and Isaac Lab. NVIDIA H200 and RTX 5090 GPUs accelerated simulation.</p>
+  </details>
+  <details>
+    <summary>03 / Connect the dances</summary>
+    <p>A shared neutral pose gave each controller a common handoff point. This let the team assemble five routines without training a separate transition policy for every pairing.</p>
+  </details>
+  <h2>Engineering challenges</h2>
+  <p>Rotations above 500° per second were difficult to track. On hardware, foot dragging changed friction at the floor, while hopping and other lower-body movements made balance harder to maintain.</p>
+  <h2>Results &amp; evaluation</h2>
+  <p>The team measured joint tracking error, positional drift, heading error and transition stability. Slowing one jazz sequence cut drift from 1.72 m to 0.78 m and heading error from 80° to 5.7°. All 42 simulated runs succeeded. The ten-dance routine lasted 138.88 seconds in simulation and also ran successfully on the physical robot.</p>
+  <figure>
+    <figcaption>Original jazz sequence vs. slower sequence</figcaption>
+    <h3>Drift (m)</h3>
+    <div>Original jazz sequence <b>1.72</b></div>
+    <meter aria-label="Original jazz sequence Drift (m)" min="0" max="1.72" value="1.72"></meter>
+    <div>Slower sequence <b>0.78</b></div>
+    <meter aria-label="Slower sequence Drift (m)" min="0" max="1.72" value="0.78"></meter>
+    <h3>Heading error (°)</h3>
+    <div>Original jazz sequence <b>80</b></div>
+    <meter aria-label="Original jazz sequence Heading error (°)" min="0" max="80" value="80"></meter>
+    <div>Slower sequence <b>5.7</b></div>
+    <meter aria-label="Slower sequence Heading error (°)" min="0" max="80" value="5.7"></meter>
+  </figure>
+  <h2>Key takeaway</h2>
+  <p>The neutral pose made policies reusable across routines. The jazz trial also showed how adjusting choreography speed can improve tracking before deployment.</p>
+  <h2>Media gallery</h2>
+  <div class="gallery">
+    <div>Simulation and hardware comparison<small>Video unavailable</small></div>
+    <div>Motion capture reference<small>Image unavailable</small></div>
+  </div>
+  <p>Research paper and GitHub repository links unavailable.</p>
+  <a class="project-link" href="./#projects">← All projects</a>
+</main>
+</body>
+</html>

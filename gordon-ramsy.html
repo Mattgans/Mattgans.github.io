@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gordon RAMsy — Matthew Shang</title>
+  <meta name="description" content="A video pipeline identifies when cooking actions happen and uses those intervals to assemble ordered recipe steps.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="study" style="--accent:#bc95ff">
+  <a class="project-link" href="./#projects">← Matthew Shang / Projects</a>
+  <header>
+    <div class="project-topline">Computer Vision / Multimodal AI · Fall 2026</div>
+    <h1>Gordon RAMsy</h1>
+    <p>Extracting Structured Recipes from Short-Form Cooking Videos</p>
+    <ul><li>933 samples</li><li>8 methods</li><li>0.253 → 0.706 segment F1</li></ul>
+  </header>
+  <h2>Overview &amp; problem</h2>
+  <p>An egg can stay in view long before and after it fries. Extracting a recipe requires locating the action in time. Rapid cuts, occlusions, inconsistent narration and out-of-order edits make the boundaries difficult to detect.</p>
+  <div class="project-copy"><div class="tags"><span>Python</span><span>Vision-language models</span><span>Dynamic programming</span></div></div>
+  <h2>System architecture</h2>
+  <details open>
+    <summary>01 / Classify frames</summary>
+    <p>The study compared eight approaches, from color detection and motion analysis to frozen vision-language representations. A class-balanced linear classifier combined visual embeddings, color features and residual motion.</p>
+  </details>
+  <details>
+    <summary>02 / Locate actions in time</summary>
+    <p>Dynamic programming selected a sequence of action labels across frames. The study compared a fixed penalty for switching labels with an adaptive penalty based on visual scene changes.</p>
+  </details>
+  <details>
+    <summary>03 / Assemble instructions</summary>
+    <p>The pipeline used localized action intervals to extract ordered recipe steps. Separate evaluations measured frame classification, segment localization and ordered recipe matches.</p>
+  </details>
+  <h2>Engineering challenges</h2>
+  <p>Brief occlusions split a single step into several predictions. Penalizing label changes helped bridge those gaps, but a real cut could signal the start of a new action.</p>
+  <h2>Results &amp; evaluation</h2>
+  <p>The evaluation used 933 annotated samples from 18 clips, with a separate transfer evaluation on five additional videos. Holding the frame classifier constant, temporal inference reduced predicted intervals from 65 to 20 and raised segment F1 by about 179%. Ordered recipe matches stayed at 16 out of 100.</p>
+  <figure>
+    <figcaption>Frame predictions vs. temporal inference</figcaption>
+    <h3>Intervals</h3>
+    <div>Frame predictions <b>65</b></div>
+    <meter aria-label="Frame predictions Intervals" min="0" max="65" value="65"></meter>
+    <div>Temporal inference <b>20</b></div>
+    <meter aria-label="Temporal inference Intervals" min="0" max="65" value="20"></meter>
+    <h3>Segment F1</h3>
+    <div>Frame predictions <b>0.253</b></div>
+    <meter aria-label="Frame predictions Segment F1" min="0" max="1" value="0.253"></meter>
+    <div>Temporal inference <b>0.706</b></div>
+    <meter aria-label="Temporal inference Segment F1" min="0" max="1" value="0.706"></meter>
+  </figure>
+  <h2>Key takeaway</h2>
+  <p>Cleaner action boundaries solved only part of the problem. The pipeline still had to identify ingredients, interpret actions, generate instructions and recover the correct order.</p>
+  <h2>Media gallery</h2>
+  <div class="gallery">
+    <div>Timestamped cooking clip<small>Video unavailable</small></div>
+    <div>Extracted recipe example<small>Image unavailable</small></div>
+  </div>
+  <p>Research paper and GitHub repository links unavailable.</p>
+  <a class="project-link" href="./#projects">← All projects</a>
+</main>
+</body>
+</html>

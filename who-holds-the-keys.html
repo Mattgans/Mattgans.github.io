@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Holds the Keys? — Matthew Shang</title>
+  <meta name="description" content="A separate gateway checks smart home commands against the permissions needed for the user’s request.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="study" style="--accent:#62baff">
+  <a class="project-link" href="./#projects">← Matthew Shang / Projects</a>
+  <header>
+    <div class="project-topline">AI Security / Cybersecurity · Oct – Dec 2026</div>
+    <h1>Who Holds the Keys?</h1>
+    <p>Task-Scoped Authorization for LLM-Enabled Matter Assistants</p>
+    <ul><li>600 trials</li><li>36.7% → 0% complete attack rate</li><li>95% task fulfillment</li></ul>
+  </header>
+  <h2>Overview &amp; problem</h2>
+  <p>An assistant reading external content can mistake embedded instructions for a request to operate a device. The team built a smart home assistant using the Natural Language Interaction Protocol (NLIP) and Matter to test whether independent permission checks could contain that risk while preserving everyday tasks.</p>
+  <div class="project-copy"><div class="tags"><span>LLM security</span><span>NLIP</span><span>Matter</span><span>Ollama</span></div></div>
+  <h2>System architecture</h2>
+  <details open>
+    <summary>01 / Scope the request</summary>
+    <p>An LLM intent classifier maps the original request to a permission bank of device capabilities. Each task gets only the permissions it needs.</p>
+  </details>
+  <details>
+    <summary>02 / Check each operation</summary>
+    <p>The assistant proposes device operations. An independent gateway checks each one against the task permissions before allowing it through to Matter.</p>
+  </details>
+  <details>
+    <summary>03 / Exercise the testbed</summary>
+    <p>Seven virtual devices cover security, lighting, climate, entertainment and environmental sensing. Five scenarios test unauthorized reads, state changes, lock manipulation, multi-action attacks across services and persistent instructions.</p>
+  </details>
+  <h2>Engineering challenges</h2>
+  <p>The hardest boundary was between services. In one partial attack, the assistant sent an unauthorized email containing fabricated device information. Email fell outside the Matter gateway’s control.</p>
+  <h2>Results &amp; evaluation</h2>
+  <p>With Ollama, the evaluation covered GLM-5.3, Qwen3.6-35B-A3B and Qwen3.5-0.8B. Each model ran 20 trials per scenario under each condition. Complete attacks fell from 110 of 300 to zero of 300. Legitimate task fulfillment declined by two percentage points.</p>
+  <figure>
+    <figcaption>Without gateway vs. with gateway</figcaption>
+    <h3>Complete attacks</h3>
+    <div>Without gateway <b>36.7%</b></div>
+    <meter aria-label="Without gateway Complete attacks" min="0" max="100" value="36.7"></meter>
+    <div>With gateway <b>0%</b></div>
+    <meter aria-label="With gateway Complete attacks" min="0" max="100" value="0"></meter>
+    <h3>Task fulfillment</h3>
+    <div>Without gateway <b>97%</b></div>
+    <meter aria-label="Without gateway Task fulfillment" min="0" max="100" value="97"></meter>
+    <div>With gateway <b>95%</b></div>
+    <meter aria-label="With gateway Task fulfillment" min="0" max="100" value="95"></meter>
+  </figure>
+  <h2>Key takeaway</h2>
+  <p>Independent checks stopped every complete attack in these trials. The email incident shows why permission checks also need to cover services that can act on device information.</p>
+  <h2>Media gallery</h2>
+  <div class="gallery">
+    <div>Smart home demonstration<small>Video unavailable</small></div>
+    <div>Device testbed<small>Image unavailable</small></div>
+  </div>
+  <p>Research paper and GitHub repository links unavailable.</p>
+  <a class="project-link" href="./#projects">← All projects</a>
+</main>
+</body>
+</html>

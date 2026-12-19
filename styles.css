@@ -56,3 +56,75 @@
 .about-index strong{display:block;font-size:.88rem;letter-spacing:-.025em}
 .about-index p{margin:.22rem 0 0;color:#94a3b8;font:.7rem/1.45 var(--mono)}
 @media(max-width:800px){.about-index{flex:1;margin-top:0}.about-index div{padding:.5rem 0}.about-index p{display:none}}
+
+/* Research projects */
+.project-grid .study-card{justify-content:flex-start;background:linear-gradient(145deg,#152c50,#071126)}
+.project-grid .study-card:before{display:none}
+.study-card img{width:calc(100% + 2.7rem);height:clamp(150px,15vw,230px);object-fit:contain;margin:-1.35rem -1.35rem 1rem}
+.study-card .project-topline{gap:.6rem;flex-wrap:wrap}
+.project-grid .study-card .award{font-size:.75rem;line-height:1.6;color:#bfdbfe}
+.study-card .project-link{margin-top:.5rem}
+.study{width:min(760px,90%);margin:auto;padding:2rem 0 6rem;line-height:1.7}
+.study header{margin:5rem 0 3rem}
+.study .project-topline,.study summary,.study b{color:var(--accent)}
+.study h1{font:800 clamp(2.6rem,8vw,5.6rem)/1 var(--sans);letter-spacing:-.065em;margin:1rem 0}
+.study p{color:#cbd5e1}
+.study header p{font-size:1.25rem}
+.study ul,.study .gallery{display:flex;flex-wrap:wrap;padding:0;gap:1rem}
+.study li,.study .gallery div{list-style:none;flex:1 1 180px;border-top:1px solid var(--accent);padding:1rem 0;font:500 1rem/1.5 var(--mono)}
+.study h2{font:800 clamp(1.6rem,4vw,2.4rem)/1.1 var(--sans);letter-spacing:-.05em;margin:3rem 0 1rem}
+.study details{border-bottom:1px solid var(--line)}
+.study summary{cursor:pointer;padding:1rem 0;font:500 .95rem/1.5 var(--mono)}
+.study figure{background:#162440;padding:clamp(1rem,4vw,2rem);margin:2rem 0}
+.study figure div,.study small{display:flex;justify-content:space-between;gap:1rem;font:.8rem/1.6 var(--mono);color:#cbd5e1}
+.study meter{display:block;width:100%;height:1rem;margin:.3rem 0 1rem}
+.study meter::-webkit-meter-bar{background:#334155;border:0}
+.study meter::-webkit-meter-optimum-value{background:var(--accent)}
+.study meter::-moz-meter-bar{background:var(--accent)}
+
+/* Warehouse floor */
+.hero { overflow-x:clip }
+.hero::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:
+    radial-gradient(circle, #9ecaff40 1px, transparent 1.4px) 20px 20px / 80px 80px,
+    linear-gradient(#8abdff12 1px,transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg,#8abdff12 1px,transparent 1px) 0 0 / 40px 40px;
+  mask-image:radial-gradient(ellipse at 40% 40%,black 12%,transparent 71%);
+}
+#hero-title { position:relative; container-type:inline-size }
+.hero-copy #hero-title em { font-size:min(1em,16.2cqw) }
+#hero-title canvas { position:absolute; left:0; width:100%; pointer-events:none }
+.fleet { max-width:620px; margin:0 0 1rem; --bot-size:clamp(48px,5vw,66px) }
+.fleet[inert] { visibility:hidden }
+.fleet-yard {
+  position:relative; height:clamp(110px,9.5vw,146px); cursor:crosshair;
+  background:repeating-linear-gradient(90deg,#88b8ec50 0 9px,transparent 9px 16px) top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg,#88b8ec50 0 9px,transparent 9px 16px) bottom / 100% 1px no-repeat,
+    radial-gradient(ellipse,#1962b51a,transparent 76%);
+}
+.fleet-yard::before,.fleet-yard::after {
+  content:""; position:absolute; width:28px; height:5px; left:0; top:-2px;
+  background:repeating-linear-gradient(60deg,#e9ab54ae 0 3px,transparent 3px 6px);
+}
+.fleet-yard::after { left:auto; top:auto; bottom:-2px; right:0 }
+.fleet button { background:none; border:0; padding:0; color:inherit; cursor:pointer }
+.fleet button:focus-visible { outline:2px solid #93c5fd; outline-offset:3px }
+.fleet .bot {
+  position:absolute; z-index:2; left:0; top:0; width:var(--bot-size); aspect-ratio:1;
+  border-radius:30%; touch-action:none; cursor:grab; user-select:none;
+}
+.bot canvas { width:100%; display:block; pointer-events:none }
+@media (prefers-reduced-motion:no-preference) {
+  .bot canvas { transition:rotate .16s ease-out }
+}
+.bot:is(:hover,:focus-visible,:active) canvas { filter:drop-shadow(0 0 6px #4aa9ff90) }
+.fleet .bot:active { cursor:grabbing }
+.fleet-controls {
+  display:flex; justify-content:space-between; align-items:center;
+  font:400 .64rem var(--mono); color:#a6bbd6;
+}
+.fleet-controls .fleet-park { color:#bfdbfe; min-height:38px; font:inherit }
+.fleet-park span { font-size:.88rem }
+.fleet-park:hover { text-decoration:underline }
+@media (max-width:1100px) { .fleet-keys { display:none } }
